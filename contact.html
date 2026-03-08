@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>99Grill Restaurant | پەیوەندی</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#e60023;
+--light:#ffffff;
+--gray:#f5f5f5;
+--dark:#222;
+--input-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+/* GENERAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"IBM Plex Sans Arabic", sans-serif;
+}
+
+body{
+background:var(--light);
+color:var(--dark);
+direction:rtl;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 5%;
+background:var(--primary);
+color:white;
+position:sticky;
+top:0;
+z-index:100;
+border-bottom:2px solid #b3001b;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+nav{
+display:flex;
+gap:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:16px;
+transition:.3s;
+}
+
+nav a:hover{
+opacity:.8;
+}
+
+/* HERO */
+.hero{
+height:35vh;
+background:linear-gradient(rgba(230,0,35,.7),rgba(230,0,35,.7)),
+url("https://images.unsplash.com/photo-1550547660-d9450f859349");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+color:white;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.hero p{
+font-size:18px;
+margin-top:10px;
+}
+
+/* CONTACT SECTION */
+.contact{
+padding:60px 5%;
+max-width:1000px;
+margin:0 auto;
+}
+
+.contact h2{
+text-align:center;
+font-size:36px;
+margin-bottom:40px;
+color:var(--primary);
+}
+
+/* CONTACT INFO */
+.contact-info{
+display:flex;
+flex-wrap:wrap;
+justify-content:space-between;
+margin-bottom:50px;
+gap:20px;
+}
+
+.info-box{
+flex:1 1 45%;
+background:var(--gray);
+padding:25px;
+border-radius:12px;
+box-shadow:var(--input-shadow);
+text-align:center;
+}
+
+.info-box h3{
+margin-bottom:12px;
+color:var(--primary);
+}
+
+.info-box p{
+color:var(--dark);
+font-size:16px;
+}
+
+/* CONTACT FORM */
+form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input, textarea{
+padding:12px 15px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+box-shadow:var(--input-shadow);
+resize:none;
+}
+
+button{
+background:var(--primary);
+color:white;
+padding:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+transition:.3s;
+}
+
+button:hover{
+opacity:.9;
+}
+
+/* MAP */
+.map-container{
+margin-top:50px;
+width:100%;
+height:300px;
+border-radius:12px;
+overflow:hidden;
+border:2px solid var(--primary);
+}
+
+/* FOOTER */
+footer{
+background:var(--primary);
+color:white;
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.hero h1{font-size:36px;}
+.hero p{font-size:16px;}
+.contact-info{
+flex-direction:column;
+align-items:center;
+}
+.info-box{
+flex:1 1 100%;
+}
+}
+
+@media(max-width:480px){
+.hero h1{font-size:28px;}
+.hero p{font-size:14px;}
+.contact h2{font-size:28px;}
+input,textarea{font-size:14px;}
+button{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">99Grill Rest</div>
+<nav>
+<a href="index.html">سەرەکی</a>
+<a href="index.html">مێنیو</a>
+<a href="contact.html">پەیوەندی</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>99Grill پەیوەندیێ بکە </h1>
+<p>هەر پسیارەک یان داخازیەک هەبیت ل ڤێرە ب هنێرە</p>
+</div>
+</section>
+
+<section class="contact">
+
+<h2>زانیاری پەیوەندی</h2>
+
+<div class="contact-info">
+<div class="info-box">
+<h3>🏠 ناڤونیشان</h3>
+<p>جادا ئاماد ، دهوک ، کوردستان</p>
+</div>
+
+<div class="info-box">
+<h3>📞  ژمارا تلەفون</h3>
+<p>+964 07511999972</p>
+</div>
+
+
+<div class="info-box">
+<h3>⏰ دەمێ کارکرنێ</h3>
+<p> 10:00 AM TO 11:00 PM</p>
+</div>
+</div>
+
+<h2>پەیامەکێ ب هنێرە</h2>
+<form>
+<input type="text" placeholder="ناف" required>
+<input type="email" placeholder="ئیمیلێ تە" required>
+<textarea rows="5" placeholder="پەیاماتە" required></textarea>
+<button type="submit">هنارتن</button>
+</form>
+
+
+
+</section>
+
+<footer>
+<p>© 2026 99Grill - هەمی ماف د پاراستینە</p>
+<p>Develop by Berhat Moyad</p>
+</footer>
+
+</body>
+</html>

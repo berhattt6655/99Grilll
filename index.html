@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>99Grill Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#e60023;
+--light:#ffffff;
+--gray:#f5f5f5;
+--dark:#222;
+--card-shadow:0 6px 18px rgba(0,0,0,.1);
+}
+
+/* GENERAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"IBM Plex Sans Arabic", sans-serif;
+}
+
+body{
+background:var(--light);
+color:var(--dark);
+direction:rtl;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 5%;
+background:var(--primary);
+color:white;
+position:sticky;
+top:0;
+z-index:100;
+border-bottom:2px solid #b3001b;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+nav{
+display:flex;
+gap:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:16px;
+transition:.3s;
+}
+
+nav a:hover{
+opacity:.8;
+}
+
+/* HERO */
+.hero{
+height:70vh;
+background:linear-gradient(rgba(230,0,35,.7),rgba(230,0,35,.7)),
+url("https://images.unsplash.com/photo-1550547660-d9450f859349");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+border-bottom:5px solid var(--primary);
+color:white;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:12px;
+}
+
+.hero p{
+font-size:18px;
+margin-bottom:18px;
+}
+
+.hero button{
+background:white;
+color:var(--primary);
+border:none;
+padding:12px 30px;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.hero button:hover{
+transform:scale(1.05);
+}
+
+/* MENU SECTION */
+.menu{
+padding:60px 5%;
+background:var(--gray);
+text-align:center;
+}
+
+.menu h2{
+font-size:36px;
+margin-bottom:25px;
+}
+
+/* CATEGORY FILTER */
+.categories{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:30px;
+}
+
+.category-btn{
+padding:10px 20px;
+background:#fff;
+border:1px solid var(--primary);
+color:var(--primary);
+border-radius:25px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.category-btn:hover,
+.category-btn.active{
+background:var(--primary);
+color:#fff;
+}
+
+/* FOOD GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:18px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:var(--card-shadow);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.card-body{
+padding:15px;
+text-align:center;
+}
+
+.card-body h3{
+margin-bottom:8px;
+font-size:18px;
+}
+
+.price{
+color:var(--primary);
+font-weight:700;
+margin-top:6px;
+font-size:16px;
+}
+
+.order-btn{
+margin-top:8px;
+background:var(--primary);
+color:white;
+border:none;
+padding:8px 18px;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.order-btn:hover{
+opacity:.9;
+}
+
+/* FEATURES */
+.features{
+padding:60px 5%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:20px;
+text-align:center;
+}
+
+.feature{
+background:var(--gray);
+padding:20px;
+border-radius:12px;
+transition:.3s;
+}
+
+.feature h3{
+color:var(--primary);
+margin-bottom:8px;
+font-size:18px;
+}
+
+/* LOCATION */
+.location{
+padding:60px 5%;
+text-align:center;
+}
+
+.location h2{
+font-size:32px;
+margin-bottom:25px;
+}
+
+.map{
+width:100%;
+height:300px;
+border-radius:12px;
+border:2px solid var(--primary);
+}
+
+/* FOOTER */
+footer{
+background:var(--primary);
+color:white;
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+.hero h1{font-size:36px;}
+.hero p{font-size:16px;}
+.hero button{padding:10px 22px;font-size:15px;}
+.menu h2{font-size:28px;}
+.features{grid-template-columns:1fr 1fr;gap:15px;}
+.grid{grid-template-columns:1fr 1fr;gap:15px;}
+}
+
+@media(max-width:480px){
+.hero h1{font-size:28px;}
+.hero p{font-size:14px;}
+.hero button{padding:8px 18px;font-size:14px;}
+.features{grid-template-columns:1fr;gap:12px;}
+.grid{grid-template-columns:1fr;gap:12px;}
+.categories{gap:8px;}
+.location h2{font-size:26px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">99Grill Rest</div>
+<nav>
+<a href="#">سەرەکی</a>
+<a href="index.html">مێنیو</a>
+<a href="contact.html">پەیوەندی</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>خوشترین خارن ل 99Grill</h1>
+<p>هەمی روژان خارنێن نوی و خوش</p>
+<button>داخازکرنا خارنێ</button>
+</div>
+</section>
+
+<section class="menu">
+<h2>خارنێن ب ناڤودەنگ</h2>
+<div class="categories">
+<button class="category-btn active" onclick="filterFood('all')">هەمی</button>
+<button class="category-btn" onclick="filterFood('burger')"> Burgers</button>
+<button class="category-btn" onclick="filterFood('pizza')"> Healthy Platter</button>
+<button class="category-btn" onclick="filterFood('Sandawich')"> Sandawich</button>
+<button class="category-btn" onclick="filterFood('drink')"> ڤەخارن</button>
+</div>
+
+<div class="grid">
+<div class="card burger">
+<img src="https://static.wixstatic.com/media/a5cde6_375a4ce64bc6402e930dd75621e589d0~mv2.jpg/v1/fill/w_480,h_534,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/a5cde6_375a4ce64bc6402e930dd75621e589d0~mv2.jpg">
+<div class="card-body">
+<h3>Home Burger</h3>
+<div class="price">5,500 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+<div class="card burger">
+<img src="https://roadsterapi.weevi.com/content/uploads/ekomproducts/487~App-Burger-X-800x448.jpg">
+<div class="card-body">
+<h3>X Burger</h3>
+<div class="price">6,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+<div class="card burger">
+<img src="https://res.cloudinary.com/fatty-butts-bbq/images/f_auto,q_auto/v1691068713/fattybuttsbbq/Smoked-Hamburgers/Smoked-Hamburgers.jpg?_i=AA">
+<div class="card-body">
+<h3>Smoked Beef Burger</h3>
+<div class="price">6,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+
+
+<div class="card burger">
+<img src="https://www.sargento.com/assets/Uploads/Recipe/Image/Sargento_Website_MushroomSwissBurger-v2__FocusFillWyIwLjAwIiwiMC4wMCIsODAwLDQ3OF0_CompressedW10.jpg">
+<div class="card-body">
+<h3>Swiss Mushroom Burger</h3>
+<div class="price">7,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+<div class="card pizza">
+<img src="https://www.catholichealthli.org/sites/default/files/styles/1010_max/public/2025-04/grilled-chicken-platter-1.jpg?itok=Ikk0p9qn">
+<div class="card-body">
+<h3>Healthy Chicken Platter</h3>
+<div class="price">6,500 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+<div class="card pizza">
+<img src="https://chbmkrtsaa.cloudimg.io/_cp_/one-skillet-steak-spring-vegetables-15-1460x2190-1-e1650919857982.jpeg">
+<div class="card-body">
+<h3>Healthy Beef Platter</h3>
+<div class="price">6,500 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+<div class="card pizza">
+<img src="https://assets.epicurious.com/photos/596d14096c42213eb20a2b65/1:1/w_2560%2Cc_limit/How-To-Make-Boneless-Buffalo-Chicken-Wings-071220172005.jpg">
+<div class="card-body">
+<h3>Chicken Wings</h3>
+<div class="price">5,500 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+<div class="card Sandawich">
+<img src="https://99grill-order.com/wp-content/uploads/2025/11/pavilion-1.jpg">
+<div class="card-body">
+<h3>Pavillion Chicken burger</h3>
+<div class="price">7,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+
+<div class="card Sandawich">
+<img src="https://images.deliveryhero.io/image/talabat/MenuItems/Pingo_Burger1638735140940015308.jpg">
+<div class="card-body">
+<h3>Pingo Chicken Burger</h3>
+<div class="price">7,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+<div class="card Sandawich">
+<img src="https://recipe1.ezmember.co.kr/cache/recipe/2017/03/12/4d76f7d547aa5c81b3912fae01da74c11.jpg">
+<div class="card-body">
+<h3>Hotdog Sandawich</h3>
+<div class="price">6,500 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+<div class="card drink">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHQKxL7IQsZ3tthbzioGqmlMDQdJ1Iv8kzWw&s">
+<div class="card-body">
+<h3>coca cola</h3>
+<div class="price">1,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+<div class="card drink">
+<img src="https://swagatgrocery.com/cdn/shop/files/pepsican.jpg?v=1754373054">
+<div class="card-body">
+<h3>pepsi</h3>
+<div class="price">1,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+<div class="card drink">
+<img src="https://www.mesbonbons.net/_next/image?url=https%3A%2F%2Ffladis.azureedge.net%2Ferp%2F12ddf140-fd3c-43b9-b8fa-39dc0ed95bd7.png&w=1080&q=75">
+<div class="card-body">
+<h3>7UP</h3>
+<div class="price">1,000 IQD</div>
+<button class="order-btn">داخازبکە</button>
+</div>
+</div>
+
+
+
+</section>
+
+<section class="features">
+<div class="feature">
+<h3>🍔 خارنا تازە</h3>
+<p>هەمی خارنێن مە ب ماددێن تازە د هێنە دروستکرن</p>
+</div>
+
+<div class="feature">
+<h3>⚡ خزمەتگوزاریێن بلەز</h3>
+<p>داخازێن تە ب خێرای ئامادە دبن</p>
+</div>
+
+<div class="feature">
+<h3>⭐ کوالێتیا بلند</h3>
+<p>گرنگیەکا زور ب تاما خارنێ ددەین</p>
+</div>
+</section>
+
+
+
+
+<footer>
+<p>© 2026 99Grill - هەمی ماف د پاراستینە</p>
+<p>Develop by Berhat Moyad</p>
+</footer>
+
+<script>
+function filterFood(category){
+const cards = document.querySelectorAll(".grid .card");
+cards.forEach(card=>{
+if(category==="all" || card.classList.contains(category)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+});
+const btns=document.querySelectorAll(".category-btn");
+btns.forEach(btn=>btn.classList.remove("active"));
+event.target.classList.add("active");
+}
+</script>
+
+</body>
+</html>
